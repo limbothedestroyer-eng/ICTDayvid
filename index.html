@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhan Dayvid I. Bacnutan | Portfolio</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --line:#e2e8f0; --accent:#2563eb; --soft:#eff6ff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0b1120; --card:#111a2e; --text:#f1f5f9; --muted:#94a3b8; --line:#1e293b; --accent:#60a5fa; --soft:#16233f; }
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; scroll-padding-top:70px; }
+  body { position:relative; overflow-x:hidden; margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  header { position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .bar { max-width:880px; margin:0 auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+  .logo { font-weight:700; color:var(--text); text-decoration:none; letter-spacing:.02em; }
+  .logo span { color:var(--accent); }
+  nav a { margin-left:20px; color:var(--muted); text-decoration:none; font-size:.95rem; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:880px; margin:0 auto; padding:0 20px; }
+
+  body::before { content:""; position:absolute; inset:0 0 auto 0; height:640px; z-index:-1; background:radial-gradient(900px 420px at 80% 10%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%), radial-gradient(600px 300px at 0% 30%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%); }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  .hero-text, .photo { animation:rise .7s ease both; }
+  .photo { animation-delay:.15s; }
+  @media (prefers-reduced-motion: reduce) { .hero-text, .photo { animation:none; } }
+  .badge { display:inline-block; background:var(--soft); color:var(--accent); border-radius:999px; padding:4px 14px; font-size:.8rem; font-weight:600; letter-spacing:.04em; margin-bottom:6px; }
+  .hero { display:flex; align-items:center; gap:48px; padding:88px 0 80px; }
+  .interests { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:14px; margin-top:16px; }
+  .interest { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .interest b { display:block; margin-bottom:2px; }
+  .interest span { color:var(--muted); font-size:.9rem; }
+  .card { border-left:4px solid var(--accent); }
+  .hero-text { flex:1; }
+  .label { color:var(--accent); font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.12em; }
+  h1 { font-size:2.8rem; line-height:1.15; margin:.25em 0 .35em; }
+  .hero p { color:var(--muted); font-size:1.1rem; margin:0 0 1.5em; max-width:440px; }
+  .photo { width:260px; height:260px; border-radius:50%; overflow:hidden; border:4px solid var(--card); box-shadow:0 0 0 2px var(--accent), 0 12px 30px rgba(15,23,42,.18); flex-shrink:0; background:var(--soft); }
+  .photo img { width:100%; height:100%; object-fit:cover; display:block; transform:scale(2.1); transform-origin:50% 36%; }
+
+  .btn { display:inline-block; padding:10px 22px; border-radius:999px; text-decoration:none; font-weight:500; margin:0 8px 8px 0; transition:.2s; }
+  .btn.primary { background:var(--accent); color:#fff; border:1px solid var(--accent); }
+  .btn.primary:hover { opacity:.88; }
+  .btn.ghost { border:1px solid var(--line); color:var(--text); background:var(--card); }
+  .btn.ghost:hover { border-color:var(--accent); color:var(--accent); }
+
+  section { padding:56px 0; }
+  h2 { font-size:1.7rem; margin:.2em 0 .7em; }
+  h2::after { content:""; display:block; width:44px; height:3px; background:var(--accent); border-radius:2px; margin-top:10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px 26px; box-shadow:0 1px 3px rgba(15,23,42,.05); }
+  .card p { margin:.3em 0; }
+
+  .tags { margin-top:16px; }
+  .tags span { display:inline-block; background:var(--soft); color:var(--accent); border-radius:999px; padding:4px 14px; font-size:.85rem; margin:0 8px 8px 0; }
+  .socials { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+  .social { display:block; text-decoration:none; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px; transition:.2s; }
+  .social:hover { transform:translateY(-3px); border-color:var(--accent); box-shadow:0 8px 20px rgba(37,99,235,.12); }
+  .social small { display:block; color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em; }
+  .social strong { color:var(--accent); font-weight:600; }
+
+  footer { text-align:center; color:var(--muted); font-size:.85rem; padding:28px 20px; border-top:1px solid var(--line); margin-top:24px; }
+
+  @media (max-width:700px) {
+    .hero { flex-direction:column-reverse; text-align:center; gap:28px; padding:48px 0; }
+    .hero p { margin-left:auto; margin-right:auto; }
+    .photo { width:200px; height:200px; }
+    h1 { font-size:2.1rem; }
+    nav a { margin-left:14px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#home">Dayvid<span>.</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <span class="badge">Car enthusiast</span>
+      <h1>Jhan Dayvid I. Bacnutan</h1>
+      <p>Welcome to my personal portfolio.</p>
+      <a class="btn primary" href="#contact">Contact me</a>
+      <a class="btn ghost" href="#about">About me</a>
+    </div>
+    <div class="photo"><img src="assets/photo.jpg" alt="Photo of Jhan Dayvid I. Bacnutan"></div>
+  </section>
+
+  <section id="about">
+    <div class="label">01</div>
+    <h2>About</h2>
+    <div class="card">
+      <p>Hi, I'm <strong>Jhan Dayvid I. Bacnutan</strong>, also known online as <strong>Dayv</strong> or <strong>Deybb</strong>.</p>
+      <p>I'm a car enthusiast. I love Hondas, car meets and car shows, and I like looking at what's under the hood of a build. I share some of that on my TikTok.</p>
+    </div>
+    <div class="interests">
+      <div class="interest"><b>Cars</b><span>Hondas and other builds</span></div>
+      <div class="interest"><b>Car meets</b><span>Events and car shows</span></div>
+      <div class="interest"><b>Engine bays</b><span>Looking under the hood</span></div>
+      <div class="interest"><b>Content</b><span>Videos on TikTok</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="label">02</div>
+    <h2>Contact</h2>
+    <p style="color:var(--muted)">You can find me on social media:</p>
+    <div class="socials">
+      <a class="social" href="https://www.facebook.com/dayvidbacnutan" target="_blank" rel="noopener">
+        <small>Facebook</small><strong>dayvidbacnutan</strong>
+      </a>
+      <a class="social" href="https://www.instagram.com/j.bacnutan" target="_blank" rel="noopener">
+        <small>Instagram</small><strong>@j.bacnutan</strong>
+      </a>
+      <a class="social" href="https://www.tiktok.com/@j.bacnutan" target="_blank" rel="noopener">
+        <small>TikTok</small><strong>@j.bacnutan</strong><br><span style="color:var(--muted);font-size:.85rem">Car videos and more</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 Jhan Dayvid I. Bacnutan</footer>
+</body>
+</html>
